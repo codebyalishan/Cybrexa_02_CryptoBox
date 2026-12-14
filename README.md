@@ -2,7 +2,7 @@
 
 Cybrexa Cybersecurity Internship — Project 02/04
 
-**Live demo:** _add deployed URL here_
+**Live demo:** cybrexa-crypto-box.netlify.app
 
 ## Features
 
