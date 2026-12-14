@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoBox — Password Security Toolkit</title>
+<meta name="description" content="Password strength analyzer, secure generator, and breach pattern checker. Cybrexa Internship Project 02.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="1" y="1" width="20" height="20" stroke="#E8B339" stroke-width="1.2"/>
+          <path d="M6 11 L9 14 L16 7" stroke="#E8B339" stroke-width="1.4" stroke-linecap="square"/>
+        </svg>
+      </span>
+      CryptoBox
+    </div>
+    <div class="nav-right">
+      <span class="tag">CYBREXA PROJECT 02/04</span>
+      <a href="https://github.com/arslan4323600-alt/Cybrexa_02_CryptoBox"
+         target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── HERO ──────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">module // password analysis</p>
+      <h1>CryptoBox</h1>
+      <p class="sub">Real-time strength analysis · Secure generation · Breach pattern detection</p>
+    </div>
+  </section>
+
+  <!-- ── ANALYZER ───────────────────────────────────────────── -->
+  <section class="section" id="analyzer">
+    <div class="container">
+      <p class="eyebrow">module 01</p>
+      <h2>Strength Analyzer</h2>
+
+      <div class="analyzer-grid">
+        <div class="panel main-panel">
+          <span class="corner tl"></span><span class="corner br"></span>
+
+          <div class="input-wrap">
+            <input type="password" id="pw-input"
+                   placeholder="Enter password to analyze…"
+                   autocomplete="off" spellcheck="false">
+            <button id="pw-toggle" aria-label="Toggle visibility" class="eye-btn">
+              <svg id="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg id="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" stroke="currentColor" stroke-width="1.5"/><line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+
+          <!-- Strength bar: 5 segments -->
+          <div class="strength-bar-wrap">
+            <div class="strength-segs" id="strength-segs">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="strength-label" id="strength-label">—</span>
+          </div>
+
+          <!-- Criteria checklist -->
+          <ul class="criteria" id="criteria">
+            <li data-key="length">  <span class="c-icon"></span> 8+ characters</li>
+            <li data-key="upper">   <span class="c-icon"></span> Uppercase letter</li>
+            <li data-key="lower">   <span class="c-icon"></span> Lowercase letter</li>
+            <li data-key="digit">   <span class="c-icon"></span> Number</li>
+            <li data-key="symbol">  <span class="c-icon"></span> Symbol (!@#…)</li>
+            <li data-key="long">    <span class="c-icon"></span> 14+ characters</li>
+          </ul>
+        </div>
+
+        <!-- Stats panel -->
+        <div class="stats-col">
+          <div class="stat-card panel">
+            <span class="corner tl"></span>
+            <span class="stat-label">Entropy</span>
+            <span class="stat-val" id="stat-entropy">—</span>
+            <span class="stat-unit">bits</span>
+          </div>
+          <div class="stat-card panel">
+            <span class="corner tl"></span>
+            <span class="stat-label">Time to crack</span>
+            <span class="stat-val" id="stat-time">—</span>
+            <span class="stat-unit" id="stat-time-unit">online · 10/s</span>
+          </div>
+          <div class="stat-card panel">
+            <span class="corner tl"></span>
+            <span class="stat-label">Character pool</span>
+            <span class="stat-val" id="stat-pool">—</span>
+            <span class="stat-unit">symbols</span>
+          </div>
+          <div class="stat-card panel breach-mini" id="breach-mini">
+            <span class="corner tl"></span>
+            <span class="stat-label">Breach check</span>
+            <span class="stat-val" id="breach-mini-val">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GENERATOR ──────────────────────────────────────────── -->
+  <section class="section" id="generator">
+    <div class="container">
+      <p class="eyebrow">module 02</p>
+      <h2>Password Generator</h2>
+
+      <div class="gen-grid">
+        <div class="panel gen-panel">
+          <span class="corner tl"></span><span class="corner br"></span>
+
+          <div class="gen-output-wrap">
+            <span class="gen-output mono" id="gen-output">— click generate —</span>
+            <button id="copy-btn" class="copy-btn" aria-label="Copy password" disabled>
+              <svg id="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.5"/></svg>
+              <svg id="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:none"><polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            </button>
+          </div>
+
+          <!-- Length slider -->
+          <div class="slider-row">
+            <label class="mono" for="len-slider">Length</label>
+            <input type="range" id="len-slider" min="8" max="32" value="16">
+            <span class="mono" id="len-val">16</span>
+          </div>
+
+          <!-- Character set options -->
+          <div class="options-grid">
+            <label class="opt-label">
+              <input type="checkbox" id="opt-upper" checked>
+              <span class="opt-box"></span>
+              Uppercase  <span class="mono dim">A–Z</span>
+            </label>
+            <label class="opt-label">
+              <input type="checkbox" id="opt-lower" checked>
+              <span class="opt-box"></span>
+              Lowercase  <span class="mono dim">a–z</span>
+            </label>
+            <label class="opt-label">
+              <input type="checkbox" id="opt-digit" checked>
+              <span class="opt-box"></span>
+              Numbers  <span class="mono dim">0–9</span>
+            </label>
+            <label class="opt-label">
+              <input type="checkbox" id="opt-symbol" checked>
+              <span class="opt-box"></span>
+              Symbols  <span class="mono dim">!@#…</span>
+            </label>
+          </div>
+
+          <div class="gen-footer">
+            <button id="gen-btn" class="btn-primary">Generate →</button>
+            <span class="mono dim" id="pool-info">Pool: 94 chars</span>
+          </div>
+        </div>
+
+        <div class="panel gen-info">
+          <span class="corner tl"></span>
+          <h3>How it works</h3>
+          <p>Uses <code>crypto.getRandomValues()</code> — the browser's
+          cryptographically secure RNG. No Math.random(). Generated
+          passwords are never transmitted anywhere.</p>
+          <p style="margin-top:14px;">Character pool grows with each
+          option you enable, raising entropy. A 16-character password
+          from all four sets has ~104 bits of entropy — well past
+          the 80-bit threshold considered strong.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BREACH DB ───────────────────────────────────────────── -->
+  <section class="section" id="breach" style="border-bottom:none;">
+    <div class="container">
+      <p class="eyebrow">module 03</p>
+      <h2>Breach Pattern Check</h2>
+
+      <div class="breach-grid">
+        <div class="panel breach-panel">
+          <span class="corner tl"></span><span class="corner br"></span>
+
+          <div class="breach-input-row">
+            <input type="password" id="breach-input"
+                   placeholder="Enter password to check…"
+                   autocomplete="off" spellcheck="false">
+            <button id="breach-btn" class="btn-primary">Check</button>
+          </div>
+
+          <div class="breach-result" id="breach-result">
+            <span id="br-icon" class="br-icon">—</span>
+            <div>
+              <p class="br-status" id="br-status">Awaiting input</p>
+              <p class="br-detail" id="br-detail">Enter a password above and click Check.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel breach-stats">
+          <span class="corner tl"></span>
+          <h3>About the database</h3>
+          <p>Checks against 100 of the most commonly used passwords —
+          the first passwords any attacker tries in a credential-stuffing
+          or dictionary attack.</p>
+          <p style="margin-top:14px;">Matching is case-insensitive,
+          so <code>Password1</code> will catch
+          <code>password1</code> and <code>PASSWORD1</code>.</p>
+          <div class="db-counter">
+            <span class="mono">DATABASE SIZE</span>
+            <span class="counter-val mono">100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>CryptoBox — Cybrexa Internship 02/04 · Built by Ali Shan</span>
+    <div class="footer-links">
+      <a href="https://github.com/arslan4323600-alt/Cybrexa_02_CryptoBox"
+         target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://arslan4323600-alt.github.io/Cybrexa_01_SecureProfile/"
+         target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
